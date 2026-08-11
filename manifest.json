@@ -1,0 +1,10 @@
+{
+  "name": "Warung Tycoon",
+  "short_name": "Warung Tycoon",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff3dc",
+  "theme_color": "#ff7a00",
+  "orientation": "portrait",
+  "icons": []
+}
