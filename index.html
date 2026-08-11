@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Warung Tycoon</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#fff3dc;
+    color:#333;
+}
+
+.screen{
+    display:none;
+    min-height:100vh;
+}
+
+.active{
+    display:block;
+}
+
+/* MENU */
+
+.menu{
+    text-align:center;
+    padding:60px 20px;
+}
+
+.logo{
+    font-size:70px;
+}
+
+.title{
+    font-size:36px;
+    font-weight:bold;
+    color:#ff6b00;
+}
+
+.subtitle{
+    color:#777;
+}
+
+.menu button{
+    width:90%;
+    max-width:350px;
+    padding:18px;
+    margin:10px;
+    border:0;
+    border-radius:18px;
+    font-size:19px;
+    font-weight:bold;
+    background:#ff7a00;
+    color:white;
+}
+
+/* HEADER */
+
+.header{
+    background:#ff7a00;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    background:white;
+    padding:8px;
+    gap:5px;
+}
+
+.stat{
+    background:#fff0d0;
+    padding:10px 2px;
+    text-align:center;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+/* GAME */
+
+.container{
+    max-width:500px;
+    margin:auto;
+    padding:15px;
+}
+
+.shop{
+    background:#d89b5b;
+    border-radius:20px;
+    padding:25px;
+    text-align:center;
+    font-size:70px;
+}
+
+.customerBox{
+    background:white;
+    border-radius:20px;
+    padding:15px;
+    margin-top:15px;
+    text-align:center;
+}
+
+.customer{
+    font-size:70px;
+}
+
+.progressBg{
+    height:15px;
+    background:#ddd;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress{
+    height:100%;
+    width:100%;
+    background:#27ae60;
+}
+
+.foods{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+    margin-top:15px;
+}
+
+.food{
+    background:white;
+    padding:12px 5px;
+    text-align:center;
+    border-radius:15px;
+}
+
+.foodIcon{
+    font-size:40px;
+}
+
+button{
+    cursor:pointer;
+}
+
+.food button,
+.action{
+    width:100%;
+    border:0;
+    border-radius:12px;
+    padding:12px;
+    margin-top:8px;
+    font-weight:bold;
+}
+
+.food button{
+    background:#27ae60;
+    color:white;
+}
+
+.action{
+    background:#2980b9;
+    color:white;
+    font-size:16px;
+}
+
+.worker{
+    background:white;
+    border-radius:15px;
+    padding:15px;
+    margin-top:15px;
+}
+
+.message{
+    text-align:center;
+    font-weight:bold;
+    min-height:25px;
+}
+
+.section{
+    margin-top:20px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.mission,
+.achievement{
+    background:white;
+    padding:15px;
+    margin-top:8px;
+    border-radius:15px;
+}
+
+.back{
+    background:#555;
+    color:white;
+    border:0;
+    padding:10px 20px;
+    border-radius:10px;
+    margin:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+
+<div id="menuScreen" class="screen active">
+
+<div class="menu">
+
+<div class="logo">🍗</div>
+
+<div class="title">
+WARUNG TYCOON
+</div>
+
+<p class="subtitle">
+Dari warung kecil menjadi jutawan!
+</p>
+
+<button onclick="startGame()">
+🎮 MULA GAME
+</button>
+
+<button onclick="showMission()">
+🎯 MISI & ACHIEVEMENT
+</button>
+
+</div>
+
+</div>
+
+
+<!-- GAME -->
+
+<div id="gameScreen" class="screen">
+
+<div class="header">
+
+<h2>🍗 WARUNG TYCOON</h2>
+
+</div>
+
+<div class="stats">
+
+<div class="stat">
+💰 RM<span id="money">50</span>
+</div>
+
+<div class="stat">
+⭐ Lv <span id="level">1</span>
+</div>
+
+<div class="stat">
+👥 <span id="customers">0</span>
+</div>
+
+</div>
+
+
+<div class="container">
+
+<div class="shop">
+🏪
+</div>
+
+
+<div class="customerBox">
+
+<div class="customer" id="customer">
+🧑
+</div>
+
+<b id="customerText">
+Pelanggan sedang menunggu
+</b>
+
+<div class="progressBg">
+<div class="progress" id="progress"></div>
+</div>
+
+<p class="message" id="message"></p>
+
+</div>
+
+
+<div class="section">
+🍽️ JUAL MAKANAN
+</div>
+
+
+<div class="foods">
+
+<div class="food">
+
+<div class="foodIcon">🍗</div>
+
+<b>Ayam</b>
+
+<p>RM5</p>
+
+<p>
+Stok:
+<span id="chicken">5</span>
+</p>
+
+<button onclick="sell('chicken')">
+JUAL
+</button>
+
+</div>
+
+
+<div class="food">
+
+<div class="foodIcon">🍚</div>
+
+<b>Nasi</b>
+
+<p>RM3</p>
+
+<p>
+Stok:
+<span id="rice">5</span>
+</p>
+
+<button onclick="sell('rice')">
+JUAL
+</button>
+
+</div>
+
+
+<div class="food">
+
+<div class="foodIcon">🥤</div>
+
+<b>Air</b>
+
+<p>RM2</p>
+
+<p>
+Stok:
+<span id="drink">5</span>
+</p>
+
+<button onclick="sell('drink')">
+JUAL
+</button>
+
+</div>
+
+</div>
+
+
+<div class="section">
+👨‍🍳 PEKERJA
+</div>
+
+<div class="worker">
+
+<p>
+Pekerja membantu menambah pelanggan.
+</p>
+
+<b>
+Pekerja: <span id="workers">0</span>
+</b>
+
+<button class="action" onclick="hireWorker()">
+👨‍🍳 HIRE PEKERJA — RM100
+</button>
+
+</div>
+
+
+<div class="section">
+🏪 UPGRADE
+</div>
+
+<button class="action" onclick="upgrade()">
+
+🚀 Upgrade Warung — RM<span id="upgradeCost">
+50
+</span>
+
+</button>
+
+
+<button class="action" onclick="saveGame()">
+💾 SIMPAN GAME
+</button>
+
+
+<button class="back" onclick="goMenu()">
+⬅️ MENU
+</button>
+
+</div>
+
+</div>
+
+
+<!-- MISSION -->
+
+<div id="missionScreen" class="screen">
+
+<div class="header">
+
+<h2>🎯 MISI & ACHIEVEMENT</h2>
+
+</div>
+
+<div class="container">
+
+<div class="section">
+🎯 MISI
+</div>
+
+<div class="mission">
+
+<b>Jual 10 makanan</b>
+
+<p>
+Progress:
+<span id="missionSales">0</span>/10
+</p>
+
+</div>
+
+
+<div class="mission">
+
+<b>Dapat RM100</b>
+
+<p>
+Duit:
+RM<span id="missionMoney">50</span>
+</p>
+
+</div>
+
+
+<div class="section">
+🏆 ACHIEVEMENT
+</div>
+
+
+<div class="achievement">
+
+🍗 <b>Penjual Ayam</b>
+
+<p>
+Jual makanan pertama.
+</p>
+
+</div>
+
+
+<div class="achievement">
+
+💰 <b>Usahawan Muda</b>
+
+<p>
+Capai RM100.
+</p>
+
+</div>
+
+
+<button class="back" onclick="goMenu()">
+⬅️ MENU
+</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* GAME DATA */
+
+let money =
+Number(localStorage.getItem("money")) || 50;
+
+let level =
+Number(localStorage.getItem("level")) || 1;
+
+let customers =
+Number(localStorage.getItem("customers")) || 0;
+
+let sales =
+Number(localStorage.getItem("sales")) || 0;
+
+let workers =
+Number(localStorage.getItem("workers")) || 0;
+
+let chicken =
+Number(localStorage.getItem("chicken")) || 5;
+
+let rice =
+Number(localStorage.getItem("rice")) || 5;
+
+let drink =
+Number(localStorage.getItem("drink")) || 5;
+
+let upgradeCost =
+Number(localStorage.getItem("upgradeCost")) || 50;
+
+let waiting=true;
+
+let time=100;
+
+let timer;
+
+
+/* UPDATE */
+
+function update(){
+
+document.getElementById("money").innerText=money;
+
+document.getElementById("level").innerText=level;
+
+document.getElementById("customers").innerText=customers;
+
+document.getElementById("chicken").innerText=chicken;
+
+document.getElementById("rice").innerText=rice;
+
+document.getElementById("drink").innerText=drink;
+
+document.getElementById("workers").innerText=workers;
+
+document.getElementById("upgradeCost").innerText=upgradeCost;
+
+document.getElementById("missionSales").innerText=sales;
+
+document.getElementById("missionMoney").innerText=money;
+
+}
+
+
+/* SELL */
+
+function sell(food){
+
+if(!waiting){
+
+message("Tiada pelanggan.");
+
+return;
+
+}
+
+let price=0;
+
+
+if(food==="chicken"){
+
+if(chicken<=0){
+
+message("Stok ayam habis!");
+
+return;
+
+}
+
+chicken--;
+
+price=5;
+
+}
+
+
+if(food==="rice"){
+
+if(rice<=0){
+
+message("Stok nasi habis!");
+
+return;
+
+}
+
+rice--;
+
+price=3;
+
+}
+
+
+if(food==="drink"){
+
+if(drink<=0){
+
+message("Stok air habis!");
+
+return;
+
+}
+
+drink--;
+
+price=2;
+
+}
+
+
+money+=price;
+
+sales++;
+
+customers++;
+
+waiting=false;
+
+clearInterval(timer);
+
+document.getElementById("customer").innerText="😋";
+
+document.getElementById("customerText").innerText=
+"Pelanggan puas!";
+
+message("+RM"+price+" 💰");
+
+saveGame();
+
+update();
+
+setTimeout(newCustomer,1500);
+
+}
+
+
+/* CUSTOMER */
+
+function newCustomer(){
+
+waiting=true;
+
+time=100;
+
+document.getElementById("customer").innerText="🧑";
+
+document.getElementById("customerText").innerText=
+"Pelanggan baru datang!";
+
+message("Cepat layan pelanggan!");
+
+clearInterval(timer);
+
+timer=setInterval(()=>{
+
+if(!waiting){
+
+clearInterval(timer);
+
+return;
+
+}
+
+time-=2;
+
+document.getElementById("progress").style.width=
+time+"%";
+
+if(time<=0){
+
+clearInterval(timer);
+
+waiting=false;
+
+document.getElementById("customer").innerText="😡";
+
+document.getElementById("customerText").innerText=
+"Pelanggan pergi!";
+
+message("Terlalu lambat!");
+
+setTimeout(newCustomer,1500);
+
+}
+
+},200);
+
+}
+
+
+/* UPGRADE */
+
+function upgrade(){
+
+if(money<upgradeCost){
+
+message(
+"Duit tak cukup! RM"+upgradeCost
+);
+
+return;
+
+}
+
+money-=upgradeCost;
+
+level++;
+
+upgradeCost+=50;
+
+chicken+=3;
+
+rice+=3;
+
+drink+=3;
+
+message(
+"🔥 Warung Level "+level+"!"
+);
+
+saveGame();
+
+update();
+
+}
+
+
+/* WORKER */
+
+function hireWorker(){
+
+if(money<100){
+
+message("Perlu RM100.");
+
+return;
+
+}
+
+money-=100;
+
+workers++;
+
+message(
+"👨‍🍳 Pekerja baru telah diambil!"
+);
+
+saveGame();
+
+update();
+
+}
+
+
+/* SAVE */
+
+function saveGame(){
+
+localStorage.setItem("money",money);
+
+localStorage.setItem("level",level);
+
+localStorage.setItem("customers",customers);
+
+localStorage.setItem("sales",sales);
+
+localStorage.setItem("workers",workers);
+
+localStorage.setItem("chicken",chicken);
+
+localStorage.setItem("rice",rice);
+
+localStorage.setItem("drink",drink);
+
+localStorage.setItem("upgradeCost",upgradeCost);
+
+}
+
+
+/* MESSAGE */
+
+function message(text){
+
+document.getElementById("message").innerText=text;
+
+}
+
+
+/* MENU */
+
+function startGame(){
+
+document.getElementById("menuScreen")
+.classList.remove("active");
+
+document.getElementById("missionScreen")
+.classList.remove("active");
+
+document.getElementById("gameScreen")
+.classList.add("active");
+
+update();
+
+newCustomer();
+
+}
+
+
+function showMission(){
+
+document.getElementById("menuScreen")
+.classList.remove("active");
+
+document.getElementById("gameScreen")
+.classList.remove("active");
+
+document.getElementById("missionScreen")
+.classList.add("active");
+
+update();
+
+}
+
+
+function goMenu(){
+
+clearInterval(timer);
+
+document.getElementById("gameScreen")
+.classList.remove("active");
+
+document.getElementById("missionScreen")
+.classList.remove("active");
+
+document.getElementById("menuScreen")
+.classList.add("active");
+
+}
+
+
+update();
+
+</script>
+
+</body>
+</html>
